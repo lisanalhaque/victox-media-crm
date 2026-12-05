@@ -1,0 +1,52 @@
+.login-page {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: var(--space-6) var(--space-4);
+  background:
+    radial-gradient(circle at 85% 15%, rgba(255, 107, 44, 0.25), transparent 40%),
+    var(--color-navy-800);
+}
+
+.login-page__card {
+  width: 100%;
+  max-width: 420px;
+  padding: var(--space-8) var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.login-page__brand {
+  display: inline-flex;
+  margin-bottom: var(--space-6);
+}
+
+.login-page__title {
+  font-size: var(--font-size-2xl);
+}
+
+.login-page__subtitle {
+  margin: var(--space-1) 0 var(--space-6);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.login-page__form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.login-page__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-6);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  transition: color var(--transition-fast);
+}
+
+.login-page__back:hover {
+  color: var(--color-accent);
+}

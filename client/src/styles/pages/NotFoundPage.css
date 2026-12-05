@@ -1,0 +1,25 @@
+.not-found {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-3);
+  min-height: 100vh;
+  padding: var(--space-6);
+  text-align: center;
+}
+
+.not-found__code {
+  font-size: 5rem;
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1;
+  color: var(--color-accent);
+}
+
+.not-found__title {
+  font-size: var(--font-size-2xl);
+}
+
+.not-found__text {
+  margin-bottom: var(--space-4);
+  color: var(--color-text-muted);
+}

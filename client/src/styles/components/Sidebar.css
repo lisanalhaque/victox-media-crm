@@ -1,0 +1,125 @@
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  width: min(var(--sidebar-width), 85vw);
+  padding: var(--space-5) var(--space-3);
+  background: var(--color-navy-800);
+  color: #c9d2e6;
+  transform: translateX(-100%);
+  visibility: hidden; /* hidden drawer links must not receive keyboard focus */
+  transition:
+    transform var(--transition-base),
+    visibility var(--transition-base);
+}
+
+.sidebar--open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.sidebar__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: rgba(7, 19, 48, 0.5);
+}
+
+.sidebar__brand {
+  padding: 0 var(--space-3) var(--space-6);
+}
+
+.sidebar__nav {
+  flex: 1;
+}
+
+.sidebar__list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-3);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.sidebar__link:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-white);
+}
+
+.sidebar__link--active {
+  background: var(--color-accent);
+  color: var(--color-white);
+}
+
+.sidebar__link--active:hover {
+  background: var(--color-accent);
+}
+
+.sidebar__footer {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebar__user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--space-3);
+}
+
+.sidebar__avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--color-navy-700);
+  color: var(--color-white);
+  font-weight: var(--font-weight-bold);
+}
+
+.sidebar__user-name {
+  color: var(--color-white);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.sidebar__user-role {
+  font-size: var(--font-size-xs);
+}
+
+/* Desktop: sidebar is always shown and the overlay is not needed */
+@media (min-width: 1024px) {
+  .sidebar {
+    transform: none;
+    visibility: visible;
+  }
+
+  .sidebar__overlay {
+    display: none;
+  }
+}
