@@ -1,0 +1,44 @@
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+  background: var(--color-neutral-bg);
+  color: var(--color-neutral);
+}
+
+/* Small dot before the text so status is not shown by colour alone */
+.status-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-badge--new,
+.status-badge--planned {
+  background: var(--color-info-bg);
+  color: var(--color-info);
+}
+
+.status-badge--contacted,
+.status-badge--paused {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.status-badge--converted,
+.status-badge--active {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.status-badge--lost {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
