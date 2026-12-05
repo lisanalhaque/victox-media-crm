@@ -1,0 +1,23 @@
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--font-weight-extrabold);
+  font-size: var(--font-size-lg);
+  letter-spacing: 0.02em;
+  color: var(--color-navy-800);
+}
+
+.brand-logo--light {
+  color: var(--color-white);
+}
+
+.brand-logo__mark {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.brand-logo__accent {
+  color: var(--color-accent);
+}

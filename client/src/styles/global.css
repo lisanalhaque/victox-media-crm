@@ -243,6 +243,27 @@ textarea {
   }
 }
 
+/* ---------- Section heading shared by landing sections ---------- */
+.section-heading {
+  max-width: 640px;
+  margin: 0 auto var(--space-10);
+  text-align: center;
+}
+
+.section-heading__eyebrow {
+  margin-bottom: var(--space-2);
+  color: var(--color-accent);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.section-heading__title {
+  font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+  font-weight: var(--font-weight-extrabold);
+}
+
 /* Respect users who prefer less motion */
 @media (prefers-reduced-motion: reduce) {
   html {
