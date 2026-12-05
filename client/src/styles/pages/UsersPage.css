@@ -1,0 +1,17 @@
+.role-tag {
+  display: inline-block;
+  padding: 2px var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.role-tag--admin {
+  background: var(--color-navy-800);
+  color: var(--color-white);
+}
+
+.role-tag--executive {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-dark);
+}
