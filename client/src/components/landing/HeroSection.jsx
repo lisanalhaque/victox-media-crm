@@ -35,7 +35,7 @@ export default function HeroSection() {
           </dl>
         </div>
 
-        {/* Above the fold: load eagerly with high priority (lowercase attr for React 18) */}
+        {/* Above the fold, so it is NOT lazy-loaded (it should appear immediately) */}
         <div className="hero__media">
           <img
             className="hero__image"
@@ -43,7 +43,6 @@ export default function HeroSection() {
             alt="Marketing dashboard showing monthly leads rising 38 percent, a 4.8x return on ad spend and a 27.5 percent conversion rate"
             width="1200"
             height="960"
-            fetchpriority="high"
           />
         </div>
       </div>
