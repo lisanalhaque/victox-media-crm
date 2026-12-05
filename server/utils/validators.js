@@ -60,6 +60,12 @@ const clientRules = [
   body('industry').optional().trim().isLength({ max: 60 }),
 ];
 
+const convertLeadRules = [
+  param('leadId').isMongoId().withMessage('Invalid lead id.'),
+  body('companyName').trim().notEmpty().withMessage('Company name is required.'),
+  body('industry').optional().trim().isLength({ max: 60 }),
+];
+
 const campaignRules = [
   body('name').trim().notEmpty().withMessage('Campaign name is required.'),
   body('client').isMongoId().withMessage('Choose a client.'),
@@ -84,5 +90,6 @@ module.exports = {
   createLeadRules,
   updateLeadRules,
   clientRules,
+  convertLeadRules,
   campaignRules,
 };
