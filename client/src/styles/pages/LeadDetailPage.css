@@ -1,0 +1,88 @@
+.lead-detail__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  transition: color var(--transition-fast);
+}
+
+.lead-detail__back:hover {
+  color: var(--color-accent);
+}
+
+.lead-detail__back-error {
+  margin-top: var(--space-3);
+}
+
+.lead-detail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.lead-detail__grid {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.lead-detail__list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.lead-detail__row {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--font-size-sm);
+}
+
+.lead-detail__row:last-child {
+  border-bottom: none;
+}
+
+.lead-detail__row dt {
+  color: var(--color-text-muted);
+}
+
+.lead-detail__row dd {
+  margin: 0;
+  overflow-wrap: anywhere; /* long emails never cause horizontal scroll */
+}
+
+.lead-detail__row a {
+  color: var(--color-navy-800);
+  font-weight: var(--font-weight-semibold);
+}
+
+.lead-detail__row a:hover {
+  color: var(--color-accent);
+}
+
+.lead-detail__row--stacked {
+  grid-template-columns: 1fr;
+  gap: var(--space-1);
+}
+
+.lead-update-form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.convert-lead__summary {
+  margin-bottom: var(--space-4);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 900px) {
+  .lead-detail__grid {
+    grid-template-columns: 1.2fr 1fr;
+  }
+}
