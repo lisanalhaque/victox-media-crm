@@ -2,14 +2,12 @@ import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis
 import { CHART_COLORS } from '../constants';
 import '../styles/components/ChartCard.css';
 
-/** Bar chart: how many leads sit in each status. */
 export default function LeadStatusChart({ data }) {
   const summary = data.map((item) => `${item.status}: ${item.count}`).join(', ');
 
   return (
     <figure className="chart-card">
       <figcaption className="chart-card__title">Leads by status</figcaption>
-      {/* Screen readers get the numbers as text instead of the SVG */}
       <p className="visually-hidden">{summary}</p>
       <div className="chart-card__canvas" aria-hidden="true">
         <ResponsiveContainer width="100%" height="100%">

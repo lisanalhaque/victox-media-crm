@@ -33,7 +33,6 @@ const USER_COLUMNS = [
   { key: 'createdAt', header: 'Joined', render: (user) => formatDate(user.createdAt) },
 ];
 
-/** Admin-only: list team members and add new executives. */
 export default function UsersPage() {
   const { showToast } = useToast();
   const [isFormOpen, setIsFormOpen] = useState(false);

@@ -6,13 +6,9 @@ import BrandLogo from './BrandLogo';
 import Loader from './Loader';
 import '../styles/components/AppLayout.css';
 
-/**
- * Shell for every logged-in page: sidebar + mobile top bar + the page itself (<Outlet />).
- */
 export default function AppLayout() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
-  // Close the mobile menu with the Escape key
   useEffect(() => {
     if (!isSidebarOpen) return undefined;
     const handleKeyDown = (event) => {
@@ -44,7 +40,6 @@ export default function AppLayout() {
         </header>
 
         <main id="app-main" className="app-layout__main">
-          {/* Only the page area shows a loader while a lazy page downloads */}
           <Suspense fallback={<Loader />}>
             <Outlet />
           </Suspense>

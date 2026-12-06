@@ -5,7 +5,6 @@ const ApiError = require('../utils/ApiError');
 const asyncHandler = require('../utils/asyncHandler');
 const { getPagination, escapeRegex } = require('../utils/pagination');
 
-// Fields a user may set; anything else in the body is ignored
 const pickClientFields = ({ companyName, contactPerson, email, phone, industry }) => ({
   companyName,
   contactPerson,
@@ -14,7 +13,6 @@ const pickClientFields = ({ companyName, contactPerson, email, phone, industry }
   industry,
 });
 
-// GET /api/clients?search=&page=&limit=   (limit=100 is used for dropdowns)
 const getClients = asyncHandler(async (req, res) => {
   const { page, limit, skip } = getPagination(req.query);
   const filter = {};
@@ -36,20 +34,17 @@ const getClients = asyncHandler(async (req, res) => {
   });
 });
 
-// GET /api/clients/:id
 const getClient = asyncHandler(async (req, res) => {
   const client = await Client.findById(req.params.id).populate('convertedFromLead', 'name email');
   if (!client) throw new ApiError(404, 'Client not found.');
   res.json({ success: true, data: client });
 });
 
-// POST /api/clients
 const createClient = asyncHandler(async (req, res) => {
   const client = await Client.create(pickClientFields(req.body));
   res.status(201).json({ success: true, message: 'Client created.', data: client });
 });
 
-// PUT /api/clients/:id
 const updateClient = asyncHandler(async (req, res) => {
   const client = await Client.findByIdAndUpdate(req.params.id, pickClientFields(req.body), {
     new: true,
@@ -59,7 +54,6 @@ const updateClient = asyncHandler(async (req, res) => {
   res.json({ success: true, message: 'Client updated.', data: client });
 });
 
-// DELETE /api/clients/:id
 const deleteClient = asyncHandler(async (req, res) => {
   // Protect data integrity: a client with campaigns cannot be removed silently
   const campaignCount = await Campaign.countDocuments({ client: req.params.id });
@@ -75,8 +69,6 @@ const deleteClient = asyncHandler(async (req, res) => {
   res.json({ success: true, message: 'Client deleted.' });
 });
 
-// POST /api/clients/convert/:leadId
-// Turns an enquiry into a client and marks the lead as Converted.
 const convertLeadToClient = asyncHandler(async (req, res) => {
   const lead = await Lead.findById(req.params.leadId);
   if (!lead) throw new ApiError(404, 'Lead not found.');
@@ -84,7 +76,6 @@ const convertLeadToClient = asyncHandler(async (req, res) => {
   const alreadyConverted = await Client.exists({ convertedFromLead: lead._id });
   if (alreadyConverted) throw new ApiError(409, 'This lead is already a client.');
 
-  // Contact details come from the lead; the form adds company and industry
   const client = await Client.create({
     companyName: req.body.companyName,
     industry: req.body.industry,

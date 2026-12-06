@@ -1,7 +1,6 @@
 import Icon from './Icon';
 import '../styles/components/SearchInput.css';
 
-/** Search box with an icon and a real (visually hidden) label for screen readers. */
 export default function SearchInput({ id, label, value, onChange, placeholder }) {
   return (
     <div className="search-input">

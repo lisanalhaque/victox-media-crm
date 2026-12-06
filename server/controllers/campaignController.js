@@ -15,14 +15,12 @@ const pickCampaignFields = (body) => ({
   leadsGenerated: body.leadsGenerated ?? 0,
 });
 
-// Make sure the campaign points at a real client
 async function assertClientExists(clientId) {
   if (!(await Client.exists({ _id: clientId }))) {
     throw new ApiError(400, 'Selected client does not exist.', { client: 'Choose a valid client.' });
   }
 }
 
-// GET /api/campaigns?status=&platform=&client=&search=&page=&limit=
 const getCampaigns = asyncHandler(async (req, res) => {
   const { page, limit, skip } = getPagination(req.query);
   const { status, platform, client, search } = req.query;
@@ -49,14 +47,12 @@ const getCampaigns = asyncHandler(async (req, res) => {
   });
 });
 
-// GET /api/campaigns/:id
 const getCampaign = asyncHandler(async (req, res) => {
   const campaign = await Campaign.findById(req.params.id).populate('client', 'companyName');
   if (!campaign) throw new ApiError(404, 'Campaign not found.');
   res.json({ success: true, data: campaign });
 });
 
-// POST /api/campaigns
 const createCampaign = asyncHandler(async (req, res) => {
   await assertClientExists(req.body.client);
   const campaign = await Campaign.create(pickCampaignFields(req.body));
@@ -64,7 +60,6 @@ const createCampaign = asyncHandler(async (req, res) => {
   res.status(201).json({ success: true, message: 'Campaign created.', data: campaign });
 });
 
-// PUT /api/campaigns/:id
 const updateCampaign = asyncHandler(async (req, res) => {
   await assertClientExists(req.body.client);
   const campaign = await Campaign.findByIdAndUpdate(req.params.id, pickCampaignFields(req.body), {
@@ -75,7 +70,6 @@ const updateCampaign = asyncHandler(async (req, res) => {
   res.json({ success: true, message: 'Campaign updated.', data: campaign });
 });
 
-// DELETE /api/campaigns/:id
 const deleteCampaign = asyncHandler(async (req, res) => {
   const campaign = await Campaign.findByIdAndDelete(req.params.id);
   if (!campaign) throw new ApiError(404, 'Campaign not found.');

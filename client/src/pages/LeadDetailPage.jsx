@@ -27,7 +27,6 @@ export default function LeadDetailPage() {
   const fetchLead = useCallback(() => leadApi.get(id), [id]);
   const { data, loading, error, refetch } = useFetch(fetchLead);
 
-  // Only admins need the executive list (for the assign dropdown)
   const fetchExecutives = useCallback(
     () => (isAdmin ? userApi.list({ role: 'executive' }) : Promise.resolve({ data: [] })),
     [isAdmin]

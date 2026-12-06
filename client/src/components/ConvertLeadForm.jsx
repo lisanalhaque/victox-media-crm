@@ -5,10 +5,6 @@ import { clientApi } from '../services/api';
 import { validateConvertLead } from '../utils/validation';
 import { getErrorMessage, getFieldErrors } from '../utils/apiErrors';
 
-/**
- * Turns a lead into a client. Contact details are copied from the lead on the server;
- * here we only ask for what a lead does not have: company name and industry.
- */
 export default function ConvertLeadForm({ lead, onConverted, onCancel }) {
   const { values, errors, setErrors, handleChange } = useForm({ companyName: '', industry: '' });
   const [isSaving, setIsSaving] = useState(false);

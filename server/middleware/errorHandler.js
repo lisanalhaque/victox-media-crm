@@ -1,15 +1,7 @@
-/**
- * 404 for unknown API routes.
- */
 function notFound(req, res) {
   res.status(404).json({ success: false, message: `Route not found: ${req.originalUrl}` });
 }
 
-/**
- * Central error handler: every thrown error ends up here and is turned
- * into the same JSON shape: { success:false, message, errors? }.
- * Common Mongoose errors are translated into friendly messages.
- */
 // eslint-disable-next-line no-unused-vars
 function errorHandler(err, _req, res, _next) {
   let statusCode = err.statusCode || 500;
@@ -30,7 +22,6 @@ function errorHandler(err, _req, res, _next) {
     errors = Object.fromEntries(Object.entries(err.errors).map(([key, val]) => [key, val.message]));
   }
 
-  // Only log unexpected server errors, not normal 4xx responses
   if (statusCode >= 500) console.error(err);
 
   res.status(statusCode).json({

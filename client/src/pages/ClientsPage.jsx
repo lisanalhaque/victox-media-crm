@@ -21,7 +21,6 @@ export default function ClientsPage() {
 
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
-  // formState: null = closed, { client: null } = create, { client } = edit
   const [formState, setFormState] = useState(null);
   const [clientToDelete, setClientToDelete] = useState(null);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -55,7 +54,6 @@ export default function ClientsPage() {
       if (data.data.length === 1 && page > 1) setPage(page - 1);
       else refetch();
     } catch (err) {
-      // e.g. 409 "This client has 2 campaign(s)..." is shown as an error toast
       showToast(getErrorMessage(err), 'error');
     } finally {
       setIsDeleting(false);

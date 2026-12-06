@@ -1,6 +1,5 @@
 import '../styles/components/BrandLogo.css';
 
-/** VICTOX MEDIA logo mark + wordmark. `light` is for dark backgrounds. */
 export default function BrandLogo({ light = false }) {
   return (
     <span className={`brand-logo ${light ? 'brand-logo--light' : ''}`}>

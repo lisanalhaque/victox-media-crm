@@ -1,12 +1,6 @@
 import Loader from './Loader';
 import '../styles/components/DataTable.css';
 
-/**
- * Generic table used by Leads, Clients, Campaigns, Users and the dashboard.
- *
- * columns: [{ key, header, render?(row) }]  - render lets a page customise a cell
- * The wrapper scrolls sideways on small screens so the page itself never overflows.
- */
 export default function DataTable({
   caption,
   columns,

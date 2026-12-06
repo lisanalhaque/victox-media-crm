@@ -7,10 +7,6 @@ const { sendNewLeadEmail } = require('../utils/sendEmail');
 
 const ASSIGNEE_FIELDS = 'name email role';
 
-/**
- * Admins can see every lead; executives only their own.
- * Every read/update goes through this helper so the rule lives in one place.
- */
 const scopeFilter = (user) => (user.role === 'admin' ? {} : { assignedTo: user._id });
 
 async function findLeadForUser(id, user) {
@@ -22,7 +18,6 @@ async function findLeadForUser(id, user) {
   return lead;
 }
 
-// POST /api/leads  (public enquiry form)
 const createLead = asyncHandler(async (req, res) => {
   const { name, email, phone, serviceInterested, message } = req.body;
   // Only whitelisted fields are saved, so a visitor cannot set status or assignedTo
@@ -40,7 +35,6 @@ const createLead = asyncHandler(async (req, res) => {
   });
 });
 
-// GET /api/leads?search=&status=&page=&limit=
 const getLeads = asyncHandler(async (req, res) => {
   const { page, limit, skip } = getPagination(req.query);
   const filter = { ...scopeFilter(req.user) };
@@ -51,7 +45,6 @@ const getLeads = asyncHandler(async (req, res) => {
     filter.$or = [{ name: regex }, { email: regex }, { phone: regex }];
   }
 
-  // Run the page query and the count in parallel
   const [leads, total] = await Promise.all([
     Lead.find(filter)
       .populate('assignedTo', ASSIGNEE_FIELDS)
@@ -68,13 +61,11 @@ const getLeads = asyncHandler(async (req, res) => {
   });
 });
 
-// GET /api/leads/:id
 const getLead = asyncHandler(async (req, res) => {
   const lead = await findLeadForUser(req.params.id, req.user);
   res.json({ success: true, data: lead });
 });
 
-// PATCH /api/leads/:id
 const updateLead = asyncHandler(async (req, res) => {
   const lead = await findLeadForUser(req.params.id, req.user);
   const { status, notes, assignedTo } = req.body;
@@ -82,7 +73,6 @@ const updateLead = asyncHandler(async (req, res) => {
   if (status !== undefined) lead.status = status;
   if (notes !== undefined) lead.notes = notes;
 
-  // Only an admin can (re)assign a lead
   if (assignedTo !== undefined) {
     if (req.user.role !== 'admin') throw new ApiError(403, 'Only an admin can assign leads.');
 
@@ -98,7 +88,6 @@ const updateLead = asyncHandler(async (req, res) => {
   res.json({ success: true, message: 'Lead updated.', data: lead });
 });
 
-// DELETE /api/leads/:id  (admin only, enforced in the route)
 const deleteLead = asyncHandler(async (req, res) => {
   const lead = await Lead.findByIdAndDelete(req.params.id);
   if (!lead) throw new ApiError(404, 'Lead not found.');

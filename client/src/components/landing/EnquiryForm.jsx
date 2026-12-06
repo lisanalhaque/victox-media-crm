@@ -9,10 +9,6 @@ import { getErrorMessage, getFieldErrors } from '../../utils/apiErrors';
 
 const EMPTY_ENQUIRY = { name: '', email: '', phone: '', serviceInterested: '', message: '' };
 
-/**
- * Public enquiry form. On submit it creates a lead with status "New".
- * Flow: validate locally -> POST /api/leads -> show success or the server's errors.
- */
 export default function EnquiryForm() {
   const { values, errors, setErrors, handleChange, reset } = useForm(EMPTY_ENQUIRY);
   const [isSubmitting, setIsSubmitting] = useState(false);

@@ -1,10 +1,5 @@
 const nodemailer = require('nodemailer');
 
-/**
- * Emails the admin about a new lead. This is optional:
- * if email env vars are missing we simply skip, and any failure is caught
- * so the public enquiry form never breaks because of email problems.
- */
 async function sendNewLeadEmail(lead, adminEmail) {
   const { EMAIL_SERVICE, EMAIL_USER, EMAIL_PASS } = process.env;
   if (!EMAIL_SERVICE || !EMAIL_USER || !EMAIL_PASS || !adminEmail) return;

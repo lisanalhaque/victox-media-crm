@@ -6,10 +6,6 @@ import { getErrorMessage, getFieldErrors } from '../utils/apiErrors';
 
 const EMPTY_CLIENT = { companyName: '', contactPerson: '', email: '', phone: '', industry: '' };
 
-/**
- * Create / edit form for a client. The parent decides what "save" does
- * (create or update), so this component only handles the form itself.
- */
 export default function ClientForm({ initialClient, onSave, onCancel }) {
   const startValues = initialClient
     ? {

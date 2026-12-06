@@ -1,8 +1,3 @@
-/**
- * Inline SVG icons (no icon library needed).
- * Each entry is the inner markup of a 24x24 stroke icon.
- * Icons are decorative by default (aria-hidden); pass `label` when an icon stands alone.
- */
 const ICON_PATHS = {
   dashboard: (
     <>

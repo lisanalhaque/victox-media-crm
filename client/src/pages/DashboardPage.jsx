@@ -29,7 +29,6 @@ const RECENT_LEAD_COLUMNS = [
 
 export default function DashboardPage() {
   const { user, isAdmin } = useAuth();
-  // The fetcher never changes, so the stats load exactly once per visit
   const fetchStats = useCallback(() => dashboardApi.stats(), []);
   const { data, loading, error, refetch } = useFetch(fetchStats);
 

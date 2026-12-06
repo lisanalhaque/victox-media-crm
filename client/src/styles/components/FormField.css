@@ -58,7 +58,6 @@ textarea.form-field__control {
   color: var(--color-text-muted);
 }
 
-/* Two-column form layout on wider screens; shared by all forms */
 .form-grid {
   display: grid;
   gap: var(--space-4);

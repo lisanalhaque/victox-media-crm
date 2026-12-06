@@ -1,10 +1,6 @@
 import Icon from './Icon';
 import '../styles/components/Toast.css';
 
-/**
- * Renders the stack of notifications. State lives in ToastContext;
- * this component only displays it. aria-live makes screen readers announce new toasts.
- */
 export default function Toast({ toasts, onDismiss }) {
   return (
     <div className="toast-stack" aria-live="polite" aria-atomic="false">

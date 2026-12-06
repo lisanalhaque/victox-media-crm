@@ -25,8 +25,8 @@ export default function CampaignsPage() {
   const [status, setStatus] = useState('');
   const [platform, setPlatform] = useState('');
   const [page, setPage] = useState(1);
-  const [formState, setFormState] = useState(null); // null | { campaign: null | campaign }
-  const [clientOptions, setClientOptions] = useState(null); // loaded once, on first form open
+  const [formState, setFormState] = useState(null);
+  const [clientOptions, setClientOptions] = useState(null);
   const [campaignToDelete, setCampaignToDelete] = useState(null);
   const [isDeleting, setIsDeleting] = useState(false);
 
@@ -37,7 +37,6 @@ export default function CampaignsPage() {
   );
   const { data, loading, error, refetch } = useFetch(fetchCampaigns);
 
-  // Returns a setter that also resets to page 1, used by every filter
   const updateFilter = (setter) => (value) => {
     setter(value);
     setPage(1);

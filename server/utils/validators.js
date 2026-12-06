@@ -7,11 +7,6 @@ const {
   CAMPAIGN_STATUSES,
 } = require('../config/constants');
 
-/**
- * All request validation rules in one place.
- * Each export is an array used in a route before the validate middleware.
- */
-
 const phoneRule = (field) =>
   body(field)
     .trim()
@@ -32,7 +27,6 @@ const createUserRules = [
   body('role').optional().isIn(ROLES).withMessage('Invalid role.'),
 ];
 
-// Public enquiry form
 const createLeadRules = [
   body('name').trim().notEmpty().withMessage('Name is required.').isLength({ max: 80 }),
   body('email').trim().isEmail().withMessage('Enter a valid email.').toLowerCase(),
@@ -41,7 +35,6 @@ const createLeadRules = [
   body('message').optional().trim().isLength({ max: 1000 }).withMessage('Message is too long.'),
 ];
 
-// Admin/executive updates. Every field is optional; only sent fields change.
 const updateLeadRules = [
   ...idParam,
   body('status').optional().isIn(LEAD_STATUSES).withMessage('Invalid status.'),

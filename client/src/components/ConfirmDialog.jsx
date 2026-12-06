@@ -1,6 +1,5 @@
 import Modal from './Modal';
 
-/** "Are you sure?" dialog used before any delete. */
 export default function ConfirmDialog({
   isOpen,
   title = 'Are you sure?',

@@ -22,7 +22,6 @@
   color: var(--color-accent);
 }
 
-/* On dark backgrounds, lift the navy tile so the mark stays visible */
 .brand-logo--light .brand-logo__mark rect {
   fill: var(--color-navy-700);
 }

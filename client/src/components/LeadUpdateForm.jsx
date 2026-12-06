@@ -6,10 +6,6 @@ import { useToast } from '../context/ToastContext';
 import { LEAD_STATUSES } from '../constants';
 import { getErrorMessage, getFieldErrors } from '../utils/apiErrors';
 
-/**
- * Status + notes (+ assignment for admins) for one lead.
- * The parent passes a `key` tied to the lead, so this form resets when the lead reloads.
- */
 export default function LeadUpdateForm({ lead, executives, canAssign, onUpdated }) {
   const { showToast } = useToast();
   const { values, errors, setErrors, handleChange } = useForm({

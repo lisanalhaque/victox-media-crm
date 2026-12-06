@@ -3,8 +3,6 @@ const Lead = require('../models/Lead');
 const ApiError = require('../utils/ApiError');
 const asyncHandler = require('../utils/asyncHandler');
 
-// GET /api/users?role=executive
-// Also returns how many leads each user holds (handy for assigning fairly).
 const getUsers = asyncHandler(async (req, res) => {
   const filter = req.query.role ? { role: req.query.role } : {};
   const users = await User.find(filter).sort({ role: 1, name: 1 });
@@ -16,14 +14,13 @@ const getUsers = asyncHandler(async (req, res) => {
   const countById = Object.fromEntries(leadCounts.map((row) => [String(row._id), row.count]));
 
   const data = users.map((user) => ({
-    ...user.toJSON(), // toJSON removes the password
+    ...user.toJSON(),
     assignedLeads: countById[String(user._id)] || 0,
   }));
 
   res.json({ success: true, data });
 });
 
-// POST /api/users - admin creates a new executive
 const createUser = asyncHandler(async (req, res) => {
   const { name, email, password, role = 'executive' } = req.body;
 

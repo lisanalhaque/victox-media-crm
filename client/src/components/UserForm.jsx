@@ -4,7 +4,6 @@ import useForm from '../hooks/useForm';
 import { validateUser } from '../utils/validation';
 import { getErrorMessage, getFieldErrors } from '../utils/apiErrors';
 
-/** Admin form to create a new Marketing Executive account. */
 export default function UserForm({ onSave, onCancel }) {
   const { values, errors, setErrors, handleChange } = useForm({ name: '', email: '', password: '' });
   const [isSaving, setIsSaving] = useState(false);

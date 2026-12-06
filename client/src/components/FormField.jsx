@@ -1,11 +1,5 @@
 import '../styles/components/FormField.css';
 
-/**
- * Label + input/select/textarea + error message, wired up for accessibility:
- * the label points at the input (htmlFor/id) and the error is announced via aria-describedby.
- *
- * as="select" expects `options` as strings or { value, label } objects.
- */
 export default function FormField({
   label,
   name,

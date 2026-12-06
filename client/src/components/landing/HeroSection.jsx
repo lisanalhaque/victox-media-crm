@@ -3,7 +3,6 @@ import heroImage from '../../assets/images/hero-dashboard.webp';
 import { HERO_STATS } from '../../constants/siteContent';
 import '../../styles/components/HeroSection.css';
 
-/** Above-the-fold intro. Holds the page's only <h1>. */
 export default function HeroSection() {
   return (
     <section className="hero" aria-labelledby="hero-title">

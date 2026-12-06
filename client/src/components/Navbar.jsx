@@ -7,7 +7,6 @@ import { LANDING_NAV_LINKS } from '../constants/siteContent';
 import { HOME_BY_ROLE } from '../constants';
 import '../styles/components/Navbar.css';
 
-/** Sticky header for the public landing page with a mobile menu toggle. */
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { user } = useAuth();
@@ -17,7 +16,6 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <div className="container navbar__inner">
-        {/* "#top" is a built-in fragment: browsers scroll to the top of the page */}
         <a href="#top" className="navbar__brand" onClick={closeMenu} aria-label="VICTOX MEDIA home">
           <BrandLogo />
         </a>

@@ -17,7 +17,6 @@ const EMPTY_CAMPAIGN = {
   leadsGenerated: '0',
 };
 
-// Converts an API campaign into string values the inputs can show
 const toFormValues = (campaign) => ({
   name: campaign.name,
   client: campaign.client?._id || '',
@@ -29,7 +28,6 @@ const toFormValues = (campaign) => ({
   leadsGenerated: String(campaign.leadsGenerated ?? 0),
 });
 
-/** Create / edit form for a campaign. `clients` fills the client dropdown. */
 export default function CampaignForm({ initialCampaign, clients, onSave, onCancel }) {
   const { values, errors, setErrors, handleChange } = useForm(
     initialCampaign ? toFormValues(initialCampaign) : EMPTY_CAMPAIGN
@@ -51,7 +49,6 @@ export default function CampaignForm({ initialCampaign, clients, onSave, onCance
 
     setIsSaving(true);
     try {
-      // Send numbers as numbers and an empty end date as null
       await onSave({
         ...values,
         budget: Number(values.budget),

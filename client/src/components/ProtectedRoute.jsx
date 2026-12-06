@@ -3,11 +3,6 @@ import { useAuth } from '../context/AuthContext';
 import { HOME_BY_ROLE } from '../constants';
 import Loader from './Loader';
 
-/**
- * Guards routes.
- * - Not logged in  -> send to /login (remembering where they wanted to go)
- * - Wrong role     -> send to that role's home page
- */
 export default function ProtectedRoute({ allowedRoles }) {
   const { user, isCheckingSession } = useAuth();
   const location = useLocation();

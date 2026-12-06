@@ -19,7 +19,6 @@
   display: inline-flex;
 }
 
-/* Mobile: the nav is a dropdown panel under the header */
 .navbar__nav {
   position: absolute;
   top: 100%;
@@ -69,7 +68,6 @@
   gap: var(--space-2);
 }
 
-/* Desktop: inline navigation, no toggle */
 @media (min-width: 900px) {
   .navbar__toggle {
     display: none;

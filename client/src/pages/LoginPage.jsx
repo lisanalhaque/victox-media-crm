@@ -17,8 +17,6 @@ export default function LoginPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [serverError, setServerError] = useState('');
 
-  // Logged in (already, or just now): go to the page they wanted, else their role's home.
-  // A successful login() sets `user`, so this same line handles the post-login redirect.
   if (user) return <Navigate to={location.state?.from || HOME_BY_ROLE[user.role]} replace />;
 
   const handleSubmit = async (event) => {
@@ -33,7 +31,7 @@ export default function LoginPage() {
 
     setIsSubmitting(true);
     try {
-      await login(values); // re-render then redirects (see above)
+      await login(values);
     } catch (error) {
       setErrors(getFieldErrors(error));
       setServerError(getErrorMessage(error));

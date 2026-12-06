@@ -7,7 +7,6 @@ export default function WhyUsSection() {
   return (
     <section className="why-us" id="why-us" aria-labelledby="why-us-title">
       <div className="container why-us__inner">
-        {/* Below the fold: lazy-load so it does not slow down the first paint */}
         <img
           className="why-us__image"
           src={teamImage}

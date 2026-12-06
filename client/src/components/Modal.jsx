@@ -2,15 +2,10 @@ import { useEffect, useId, useRef } from 'react';
 import Icon from './Icon';
 import '../styles/components/Modal.css';
 
-/**
- * Accessible modal built on the native <dialog> element.
- * showModal() gives us focus trapping, Esc-to-close and a backdrop for free.
- */
 export default function Modal({ isOpen, title, onClose, children, size = 'medium' }) {
   const dialogRef = useRef(null);
-  const titleId = useId(); // unique id even if two modals exist on a page
+  const titleId = useId();
 
-  // Keep the native dialog in sync with the isOpen prop
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -18,7 +13,6 @@ export default function Modal({ isOpen, title, onClose, children, size = 'medium
     if (!isOpen && dialog.open) dialog.close();
   }, [isOpen]);
 
-  // Clicking the dark backdrop (the dialog element itself) closes the modal
   const handleBackdropClick = (event) => {
     if (event.target === dialogRef.current) onClose();
   };

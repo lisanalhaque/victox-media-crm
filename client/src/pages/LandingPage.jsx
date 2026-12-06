@@ -5,7 +5,6 @@ import WhyUsSection from '../components/landing/WhyUsSection';
 import ContactSection from '../components/landing/ContactSection';
 import Footer from '../components/landing/Footer';
 
-/** Public marketing site. Each section is its own component. */
 export default function LandingPage() {
   return (
     <>

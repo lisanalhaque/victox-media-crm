@@ -12,10 +12,8 @@ const { idParam, createLeadRules, updateLeadRules } = require('../utils/validato
 
 const router = express.Router();
 
-// Public: the landing page enquiry form
 router.post('/', createLeadRules, validate, createLead);
 
-// Everything below needs a logged-in user
 router.use(protect);
 
 router.get('/', getLeads);

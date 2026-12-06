@@ -1,12 +1,6 @@
 import axios from 'axios';
 import { TOKEN_STORAGE_KEY } from '../constants';
 
-/**
- * One Axios instance for the whole app.
- * - baseURL comes from VITE_API_URL so nothing is hardcoded
- * - the request interceptor attaches the JWT automatically
- * - the response interceptor unwraps `response.data` and handles expired sessions
- */
 const apiClient = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
   timeout: 15000,
@@ -29,8 +23,6 @@ apiClient.interceptors.response.use(
     return Promise.reject(error);
   }
 );
-
-// ---------- Endpoint helpers: pages call these, never raw URLs ----------
 
 export const authApi = {
   login: (credentials) => apiClient.post('/auth/login', credentials),

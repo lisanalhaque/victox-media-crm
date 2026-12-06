@@ -32,7 +32,6 @@
   }
 }
 
-/* Desktop: fixed sidebar on the left, no mobile top bar */
 @media (min-width: 1024px) {
   .app-layout__body {
     margin-left: var(--sidebar-width);

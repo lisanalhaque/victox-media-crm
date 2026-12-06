@@ -1,9 +1,3 @@
-/**
- * Client-side validation. Each validator returns { fieldName: 'message' }.
- * An empty object means the form is valid. The server re-checks everything,
- * this layer just gives instant feedback.
- */
-
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_PATTERN = /^[+]?[\d\s-]{7,15}$/;
 

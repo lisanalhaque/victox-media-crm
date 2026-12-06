@@ -23,7 +23,6 @@ export default function App() {
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<LoginPage />} />
 
-        {/* Any logged-in user */}
         <Route element={<ProtectedRoute />}>
           <Route path="/app" element={<AppLayout />}>
             <Route index element={<Navigate to="dashboard" replace />} />
@@ -33,7 +32,6 @@ export default function App() {
             <Route path="clients" element={<ClientsPage />} />
             <Route path="campaigns" element={<CampaignsPage />} />
 
-            {/* Admin only */}
             <Route element={<ProtectedRoute allowedRoles={[ROLES.ADMIN]} />}>
               <Route path="users" element={<UsersPage />} />
             </Route>

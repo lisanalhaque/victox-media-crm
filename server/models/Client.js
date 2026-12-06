@@ -7,7 +7,6 @@ const clientSchema = new mongoose.Schema(
     email: { type: String, required: true, lowercase: true, trim: true },
     phone: { type: String, required: true, trim: true },
     industry: { type: String, trim: true, maxlength: 60, default: '' },
-    // Optional link back to the lead this client came from
     convertedFromLead: { type: mongoose.Schema.Types.ObjectId, ref: 'Lead', default: null },
   },
   { timestamps: true }

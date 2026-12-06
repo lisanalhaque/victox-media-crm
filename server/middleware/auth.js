@@ -3,11 +3,6 @@ const User = require('../models/User');
 const ApiError = require('../utils/ApiError');
 const asyncHandler = require('../utils/asyncHandler');
 
-/**
- * protect: requires a valid "Authorization: Bearer <token>" header.
- * We load the user from the DB so a deleted user or changed role
- * takes effect immediately, even if their old token has not expired.
- */
 const protect = asyncHandler(async (req, _res, next) => {
   const header = req.headers.authorization || '';
   const token = header.startsWith('Bearer ') ? header.split(' ')[1] : null;
@@ -20,6 +15,7 @@ const protect = asyncHandler(async (req, _res, next) => {
     throw new ApiError(401, 'Session expired or invalid. Please log in again.');
   }
 
+  // Load user from DB so deleted users or role changes take effect immediately
   const user = await User.findById(decoded.id);
   if (!user) throw new ApiError(401, 'User no longer exists.');
 
@@ -27,10 +23,6 @@ const protect = asyncHandler(async (req, _res, next) => {
   next();
 });
 
-/**
- * authorize('admin'): allows only the listed roles.
- * Always used after protect, so req.user is available.
- */
 const authorize =
   (...roles) =>
   (req, _res, next) => {

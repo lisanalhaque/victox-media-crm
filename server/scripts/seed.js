@@ -1,8 +1,5 @@
 /**
- * Demo data for VICTOX MEDIA CRM.  Run with:  npm run seed
- *
- * WARNING: this clears the users, leads, clients and campaigns collections
- * in the "victoxmedia" database before inserting fresh demo data.
+ * WARNING: Clears users, leads, clients and campaigns collections before inserting demo data.
  */
 require('dotenv').config();
 
@@ -14,11 +11,9 @@ const Client = require('../models/Client');
 const Campaign = require('../models/Campaign');
 const { SERVICES, PLATFORMS } = require('../config/constants');
 
-// ---------- small helpers ----------
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 const randomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 
-// A random date inside the month that is `monthsAgo` months before today
 function randomDateInMonth(monthsAgo) {
   const now = new Date();
   const start = new Date(now.getFullYear(), now.getMonth() - monthsAgo, 1);
@@ -28,7 +23,6 @@ function randomDateInMonth(monthsAgo) {
 
 const addDays = (date, days) => new Date(date.getTime() + days * 24 * 60 * 60 * 1000);
 
-// ---------- static demo data ----------
 const DEMO_USERS = [
   { name: 'Arjun Menon', email: 'admin@victoxmedia.com', password: 'Admin@123', role: 'admin' },
   { name: 'Sneha Nair', email: 'sneha@victoxmedia.com', password: 'Exec@123', role: 'executive' },
@@ -59,10 +53,8 @@ const DEMO_CLIENTS = [
 
 const CAMPAIGN_NAMES = ['Brand Awareness', 'Festive Offer', 'Lead Gen Sprint', 'Local SEO Boost', 'Retargeting', 'Launch Push'];
 
-// ---------- builders ----------
 function buildLeads(executives) {
-  // More leads in recent months so the line chart trends upward
-  const leadsPerMonth = [4, 5, 6, 7, 8, 10]; // 5 months ago ... this month = 40
+  const leadsPerMonth = [4, 5, 6, 7, 8, 10];
   const leads = [];
 
   leadsPerMonth.forEach((count, index) => {
@@ -72,7 +64,6 @@ function buildLeads(executives) {
       const lastName = pick(LAST_NAMES);
       const createdAt = randomDateInMonth(monthsAgo);
 
-      // Older leads are more likely to have progressed past "New"
       const status =
         monthsAgo === 0 && Math.random() < 0.6
           ? 'New'
@@ -98,7 +89,6 @@ function buildLeads(executives) {
 
 function buildClients(convertedLeads) {
   return DEMO_CLIENTS.map((client, index) => {
-    // Link the first few clients to real converted leads to show the full flow
     const sourceLead = convertedLeads[index];
     const createdAt = sourceLead ? addDays(sourceLead.createdAt, 3) : randomDateInMonth(5);
     const slug = client.companyName.toLowerCase().replace(/[^a-z]/g, '');
@@ -118,7 +108,6 @@ function buildCampaigns(clients) {
 
   return statuses.map((status, index) => {
     const client = clients[index % clients.length];
-    // Planned campaigns start in the future; others started in the past months
     const startDate = status === 'Planned' ? addDays(new Date(), randomInt(5, 20)) : randomDateInMonth(randomInt(1, 5));
     const endDate = addDays(startDate, randomInt(30, 90));
     const platform = PLATFORMS[index % PLATFORMS.length];
@@ -136,7 +125,6 @@ function buildCampaigns(clients) {
   });
 }
 
-// ---------- main ----------
 async function seed() {
   await connectDB();
 

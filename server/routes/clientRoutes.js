@@ -15,7 +15,6 @@ const router = express.Router();
 
 router.use(protect);
 
-// Executives can read clients; only admins can change them
 router.get('/', getClients);
 router.get('/:id', idParam, validate, getClient);
 

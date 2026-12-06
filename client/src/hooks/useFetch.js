@@ -1,13 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { getErrorMessage } from '../utils/apiErrors';
 
-/**
- * Runs `fetcher()` whenever it changes and tracks loading / error / data.
- *
- * The caller wraps `fetcher` in useCallback with its filters as dependencies,
- * so the request re-runs only when a filter really changes (no duplicate fetches).
- * `refetch()` reloads the same data, e.g. after a create or delete.
- */
 export default function useFetch(fetcher) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);

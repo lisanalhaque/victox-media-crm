@@ -28,14 +28,12 @@ export default function LeadsPage() {
 
   const debouncedSearch = useDebounce(search, SEARCH_DEBOUNCE_MS);
 
-  // Re-created (and so re-fetched) only when a filter or the page changes
   const fetchLeads = useCallback(
     () => leadApi.list({ search: debouncedSearch, status, page, limit: PAGE_SIZE }),
     [debouncedSearch, status, page]
   );
   const { data, loading, error, refetch } = useFetch(fetchLeads);
 
-  // Any filter change goes back to page 1
   const handleSearchChange = (value) => {
     setSearch(value);
     setPage(1);

@@ -11,8 +11,6 @@ const { notFound, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
 
-// CORS: only our frontend(s) may call the API. CLIENT_URL can hold
-// several comma-separated origins (e.g. localhost and the Vercel URL).
 const allowedOrigins = (process.env.CLIENT_URL || '')
   .split(',')
   .map((origin) => origin.trim().replace(/\/$/, ''))

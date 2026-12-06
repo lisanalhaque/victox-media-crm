@@ -1,7 +1,6 @@
 import Icon from './Icon';
 import '../styles/components/Pagination.css';
 
-/** Previous / Next pager with a "Page x of y" summary. Hidden when there is one page. */
 export default function Pagination({ page, pages, total, onPageChange }) {
   if (!pages || pages <= 1) return null;
 

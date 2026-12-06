@@ -1,7 +1,3 @@
-/**
- * Allowed values shared by models, validators and the seed script.
- * Keeping them in one place means a new status is added in one file only.
- */
 const ROLES = ['admin', 'executive'];
 const LEAD_STATUSES = ['New', 'Contacted', 'Converted', 'Lost'];
 const SERVICES = ['SEO', 'Social Media Marketing', 'Google Ads', 'Branding', 'Web Design'];

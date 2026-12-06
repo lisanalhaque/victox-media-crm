@@ -6,7 +6,6 @@ const { createUserRules } = require('../utils/validators');
 
 const router = express.Router();
 
-// The whole users area is admin-only
 router.use(protect, authorize('admin'));
 
 router.get('/', getUsers);

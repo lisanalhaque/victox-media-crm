@@ -5,17 +5,12 @@ import { useAuth } from '../context/AuthContext';
 import { NAV_ITEMS } from '../constants';
 import '../styles/components/Sidebar.css';
 
-/**
- * App navigation. Shows only the links the current role may use.
- * On mobile it slides in over the page; on desktop it is always visible.
- */
 export default function Sidebar({ isOpen, onClose }) {
   const { user, logout } = useAuth();
   const visibleItems = NAV_ITEMS.filter((item) => item.roles.includes(user.role));
 
   return (
     <>
-      {/* Dark overlay behind the drawer on mobile; clicking it closes the menu */}
       {isOpen && <div className="sidebar__overlay" onClick={onClose} aria-hidden="true" />}
 
       <aside id="app-sidebar" className={`sidebar ${isOpen ? 'sidebar--open' : ''}`}>

@@ -112,7 +112,6 @@
   font-size: var(--font-size-xs);
 }
 
-/* Desktop: sidebar is always shown and the overlay is not needed */
 @media (min-width: 1024px) {
   .sidebar {
     transform: none;

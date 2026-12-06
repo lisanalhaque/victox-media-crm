@@ -1,8 +1,3 @@
-/**
- * Static marketing copy for the public landing page.
- * Kept out of the components so copy edits never touch JSX.
- */
-
 export const LANDING_NAV_LINKS = [
   { href: '#services', label: 'Services' },
   { href: '#why-us', label: 'Why Us' },

@@ -4,11 +4,6 @@ import { TOKEN_STORAGE_KEY } from '../constants';
 
 const AuthContext = createContext(null);
 
-/**
- * Holds the logged-in user for the whole app.
- * On first load, if a token is saved we ask the API who it belongs to (/auth/me),
- * so a page refresh keeps the user logged in.
- */
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [isCheckingSession, setIsCheckingSession] = useState(true);
@@ -18,7 +13,6 @@ export function AuthProvider({ children }) {
     setUser(null);
   }, []);
 
-  // Restore session once on startup
   useEffect(() => {
     if (!localStorage.getItem(TOKEN_STORAGE_KEY)) {
       setIsCheckingSession(false);
@@ -44,7 +38,6 @@ export function AuthProvider({ children }) {
     return response.data.user;
   }, []);
 
-  // useMemo: consumers re-render only when the user or loading state changes
   const value = useMemo(
     () => ({ user, isAdmin: user?.role === 'admin', isCheckingSession, login, logout }),
     [user, isCheckingSession, login, logout]

@@ -15,7 +15,6 @@ const leadSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// Indexes for the most common queries: executives' own leads and status filters
 leadSchema.index({ assignedTo: 1, status: 1 });
 leadSchema.index({ createdAt: -1 });
 

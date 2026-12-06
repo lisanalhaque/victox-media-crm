@@ -14,5 +14,4 @@ export const formatDate = (value) => (value ? dateFormatter.format(new Date(valu
 
 export const formatCurrency = (value) => currencyFormatter.format(Number(value) || 0);
 
-/** "2026-12-05T10:00:00Z" -> "2026-12-05" for <input type="date"> */
 export const toDateInputValue = (value) => (value ? new Date(value).toISOString().slice(0, 10) : '');

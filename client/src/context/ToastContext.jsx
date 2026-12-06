@@ -4,10 +4,6 @@ import Toast from '../components/Toast';
 const ToastContext = createContext(null);
 const TOAST_DURATION_MS = 3500;
 
-/**
- * App-wide success / error notifications.
- * Any component calls showToast('Saved!', 'success') without prop drilling.
- */
 export function ToastProvider({ children }) {
   const [toasts, setToasts] = useState([]);
   const nextId = useRef(1);

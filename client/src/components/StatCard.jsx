@@ -1,7 +1,6 @@
 import Icon from './Icon';
 import '../styles/components/StatCard.css';
 
-/** One number on the dashboard with an icon and a short label. */
 export default function StatCard({ label, value, icon, hint }) {
   return (
     <article className="stat-card">

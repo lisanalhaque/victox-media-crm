@@ -2,7 +2,6 @@ import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YA
 import { CHART_COLORS } from '../constants';
 import '../styles/components/ChartCard.css';
 
-/** Line chart: new leads per month for the last 6 months. */
 export default function LeadTrendChart({ data }) {
   const summary = data.map((item) => `${item.month}: ${item.leads}`).join(', ');
 

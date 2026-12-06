@@ -1,9 +1,5 @@
 import '../styles/components/FormField.css';
 
-/**
- * Small labelled <select> used for table filters ("All statuses", "All platforms").
- * Reuses the FormField control styles so every dropdown looks the same.
- */
 export default function FilterSelect({ id, label, value, onChange, options, allLabel }) {
   return (
     <div className="form-field">

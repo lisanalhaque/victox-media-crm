@@ -1,8 +1,3 @@
-/**
- * Dropdown options and app-wide constants.
- * These mirror server/config/constants.js so both sides agree on valid values.
- */
-
 export const TOKEN_STORAGE_KEY = 'victox_token';
 
 export const ROLES = { ADMIN: 'admin', EXECUTIVE: 'executive' };
@@ -32,7 +27,6 @@ export const CHART_COLORS = {
   },
 };
 
-// Sidebar links. `roles` controls who sees each link.
 export const NAV_ITEMS = [
   { to: '/app/dashboard', label: 'Dashboard', icon: 'dashboard', roles: ['admin', 'executive'] },
   { to: '/app/leads', label: 'Leads', icon: 'leads', roles: ['admin', 'executive'] },
@@ -41,7 +35,6 @@ export const NAV_ITEMS = [
   { to: '/app/users', label: 'Users', icon: 'users', roles: ['admin'] },
 ];
 
-// Where each role lands after login
 export const HOME_BY_ROLE = {
   admin: '/app/dashboard',
   executive: '/app/leads',

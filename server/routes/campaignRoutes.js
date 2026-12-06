@@ -14,7 +14,6 @@ const router = express.Router();
 
 router.use(protect);
 
-// Read for everyone logged in, write for admins only
 router.get('/', getCampaigns);
 router.get('/:id', idParam, validate, getCampaign);
 

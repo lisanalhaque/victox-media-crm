@@ -56,7 +56,7 @@
 
 .hero__stat {
   display: flex;
-  flex-direction: column-reverse; /* show the number above its label */
+  flex-direction: column-reverse;
 }
 
 .hero__stat-value {

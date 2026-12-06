@@ -1,6 +1,6 @@
 .data-table {
   width: 100%;
-  overflow-x: auto; /* only the table scrolls on phones, never the page */
+  overflow-x: auto;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-surface);
@@ -44,7 +44,6 @@
   background: #fafbfe;
 }
 
-/* Two-line cell: bold primary text with muted secondary text */
 .data-table__primary {
   display: block;
   font-weight: var(--font-weight-semibold);

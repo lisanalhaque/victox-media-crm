@@ -15,14 +15,11 @@ function lastSixMonths() {
   });
 }
 
-// GET /api/dashboard/stats
-// Admin sees agency-wide lead numbers; an executive sees only their own leads.
 const getStats = asyncHandler(async (req, res) => {
   const leadScope = req.user.role === 'admin' ? {} : { assignedTo: req.user._id };
   const months = lastSixMonths();
   const sinceDate = new Date(months[0].year, months[0].month - 1, 1);
 
-  // One aggregation with $facet computes every lead number in a single DB round trip
   const [leadStatsResult, totalClients, activeCampaigns] = await Promise.all([
     Lead.aggregate([
       { $match: leadScope },
