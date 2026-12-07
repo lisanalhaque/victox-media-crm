@@ -12,10 +12,8 @@ Visitor submits enquiry → Lead saved as "New" → Admin assigns it to an Execu
 
 | Part | URL |
 | --- | --- |
-| Website + CRM (Vercel) | `https://<your-project>.vercel.app` |
-| API (Render) | `https://<your-service>.onrender.com/api/health` |
-
-> Replace these after deploying (see **Deployment** below).
+| Website + CRM (Vercel) | https://victox-media-crm.vercel.app |
+| API (Render) | https://victox-media-crm.onrender.com/api/health |
 
 ### Demo logins (created by `npm run seed`)
 
